@@ -249,5 +249,31 @@ async def main():
     print("Bot ishga tushdi...")
     await dp.start_polling(bot)
 
+import asyncio
+from aiohttp import web
+from aiogram import Bot, Dispatcher
+
+# ... botingizning boshqa kodlari ...
+
+# Mana bu qismni qo'shing
+async def web_server(request):
+    return web.Response(text="Bot ishlayapti!")
+
+app = web.Application()
+app.add_routes([web.get('/', web_server)])
+
+async def run_app():
+    runner = web.AppRunner(app)
+    await runner.setup()
+    site = web.TCPSite(runner, '0.0.0.0', 8080)
+    await site.start()
+
+async def main():
+    # ... bazani yaratish va boshqa sozlamalar ...
+    
+    # Serverni va botni bir vaqtda ishga tushiramiz
+    await run_app()
+    await dp.start_polling(bot)
+
 if __name__ == "__main__":
     asyncio.run(main())
